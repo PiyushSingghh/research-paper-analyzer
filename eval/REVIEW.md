@@ -9,7 +9,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 ## Development questions
 
-### q001 (problem)
+### q001 (problem) - approved
 
 **Paper:** [DnSwin: Toward Real-World Denoising via Continuous Wavelet Sliding-Transformer](https://arxiv.org/pdf/2207.13861v2)
 
@@ -19,7 +19,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 1](https://arxiv.org/pdf/2207.13861v2#page=1): "divides images into patches, disarranges noise patterns and damages gradient continuity."
 
-### q002 (method)
+### q002 (method) - approved
 
 **Paper:** [Degradation-Aware Unfolding Half-Shuffle Transformer for Spectral Compressive Imaging](https://arxiv.org/pdf/2205.10102v3)
 
@@ -33,7 +33,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 8](https://arxiv.org/pdf/2205.10102v3#page=8): "uses the parameters estimated from the compressed measurement and physical mask in the CASSI system to direct the iterative"
 
-### q003 (method)
+### q003 (method) - approved
 
 **Paper:** [DnSwin: Toward Real-World Denoising via Continuous Wavelet Sliding-Transformer](https://arxiv.org/pdf/2207.13861v2)
 
@@ -43,7 +43,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 15](https://arxiv.org/pdf/2207.13861v2#page=15): "Instead of using the L1 loss, our model is optimized with the robust Char- bonnier loss [51] to better handle outliers"
 
-### q004 (results)
+### q004 (results) - approved
 
 **Paper:** [Music Transformer](https://arxiv.org/pdf/1809.04281v3)
 
@@ -53,7 +53,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 4](https://arxiv.org/pdf/1809.04281v3#page=4): "in practice our method is 6x faster at length 650."
 
-### q005 (results)
+### q005 (results) - approved
 
 **Paper:** [A Spark of Vision-Language Intelligence: 2-Dimensional Autoregressive Transformer for Efficient Finegrained Image Generation](https://arxiv.org/pdf/2410.01912v1)
 
@@ -63,7 +63,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 4](https://arxiv.org/pdf/2410.01912v1#page=4): "achieving up to 1.54 FID and 82.6 IS improvements (XXL model, cfg=2) without"
 
-### q006 (dataset)
+### q006 (dataset) - approved
 
 **Paper:** [A Spark of Vision-Language Intelligence: 2-Dimensional Autoregressive Transformer for Efficient Finegrained Image Generation](https://arxiv.org/pdf/2410.01912v1)
 
@@ -73,7 +73,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 7](https://arxiv.org/pdf/2410.01912v1#page=7): "automatically rendered from a portion of English wikipedia (Foundation), consisting of 2.4M images. Each"
 
-### q007 (dataset)
+### q007 (dataset) - approved
 
 **Paper:** [Degradation-Aware Unfolding Half-Shuffle Transformer for Spectral Compressive Imaging](https://arxiv.org/pdf/2205.10102v3)
 
@@ -83,7 +83,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 6](https://arxiv.org/pdf/2205.10102v3#page=6): "the CAVE dataset is adopted as the training set while 10 scenes from the KAIST dataset are selected for testing. Real"
 
-### q008 (table)
+### q008 (table) - approved
 
 **Paper:** [Music Transformer](https://arxiv.org/pdf/1809.04281v3)
 
@@ -93,7 +93,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 7](https://arxiv.org/pdf/1809.04281v3#page=7): "Model variation Validation NLL PERFORMANCE RNN (LSTM) (3L, 1024hs) 1.969 LSTM with attention (3L,"
 
-### q009 (table)
+### q009 (table) - approved
 
 **Paper:** [Degradation-Aware Unfolding Half-Shuffle Transformer for Spectral Compressive Imaging](https://arxiv.org/pdf/2205.10102v3)
 
@@ -103,7 +103,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 9](https://arxiv.org/pdf/2205.10102v3#page=9): "Framework DNU [43] ADMM [46] GAP [45] DAUF PSNR 34.62 35.52 35.58 37.21"
 
-### q010 (unanswerable)
+### q010 (unanswerable) - approved
 
 **Paper:** [A Latent Transformer for Disentangled Face Editing in Images and Videos](https://arxiv.org/pdf/2106.11895v2)
 
@@ -111,7 +111,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 **Answer:** not answered in the paper
 
-### q011 (unanswerable)
+### q011 (unanswerable) - approved
 
 **Paper:** [Music Transformer](https://arxiv.org/pdf/1809.04281v3)
 
