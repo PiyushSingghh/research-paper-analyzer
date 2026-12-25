@@ -121,7 +121,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 ## Test questions
 
-### q012 (results)
+### q012 (results) - approved
 
 **Paper:** [MST++: Multi-stage Spectral-wise Transformer for Efficient Spectral Reconstruction](https://arxiv.org/pdf/2204.07908v1)
 
@@ -131,7 +131,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 6](https://arxiv.org/pdf/2204.07908v1#page=6): "our method won the championship out of 231 participants, suggesting"
 
-### q013 (dataset)
+### q013 (dataset) - approved
 
 **Paper:** [MST++: Multi-stage Spectral-wise Transformer for Efficient Spectral Reconstruction](https://arxiv.org/pdf/2204.07908v1)
 
@@ -141,7 +141,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 6](https://arxiv.org/pdf/2204.07908v1#page=6): "Challenge contains 1000 RGB-HSI pairs. This dataset is split into train, valid, and test subsets in proportional to 18:1:1. Each HSI at size of 482×512"
 
-### q014 (problem)
+### q014 (problem) - approved
 
 **Paper:** [BloomNet: A Robust Transformer based model for Bloom's Learning Outcome Classification](https://arxiv.org/pdf/2108.07249v1)
 
@@ -153,7 +153,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 3](https://arxiv.org/pdf/2108.07249v1#page=3): "teachers and accreditation organizations manually classify course learning outcomes (CLOs) and questions on distinct levels of cognitive domain. This is time- consuming and usually leads"
 
-### q015 (dataset)
+### q015 (dataset) - approved
 
 **Paper:** [BloomNet: A Robust Transformer based model for Bloom's Learning Outcome Classification](https://arxiv.org/pdf/2108.07249v1)
 
@@ -163,7 +163,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 4](https://arxiv.org/pdf/2108.07249v1#page=4): "First dataset was proposed in (Yahya et al., 2012) which comprises 600 open- ended questions. The"
 
-### q016 (problem)
+### q016 (problem) - approved
 
 **Paper:** [Glance-and-Gaze Vision Transformer](https://arxiv.org/pdf/2106.02277v1)
 
@@ -177,7 +177,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 4](https://arxiv.org/pdf/2106.02277v1#page=4): "feature maps can easily lead to the problem of out-of-memory (OOM), and extremely high computational cost. Although some"
 
-### q017 (method)
+### q017 (method) - approved
 
 **Paper:** [Glance-and-Gaze Vision Transformer](https://arxiv.org/pdf/2106.02277v1)
 
@@ -191,7 +191,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 3](https://arxiv.org/pdf/2106.02277v1#page=3): "Gaze branch, where a depth-wise convolutional layer is adopted to capture the local"
 
-### q018 (results)
+### q018 (results) - approved
 
 **Paper:** [Spike-driven Transformer V2: Meta Spiking Neural Network Architecture Inspiring the Design of Next-generation Neuromorphic Chips](https://arxiv.org/pdf/2404.03663v1)
 
@@ -205,7 +205,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 10](https://arxiv.org/pdf/2404.03663v1#page=10): "to 80%, which is 3.7% higher than the prior SOTA result with 17%"
 
-### q019 (dataset)
+### q019 (dataset) - approved
 
 **Paper:** [Spike-driven Transformer V2: Meta Spiking Neural Network Architecture Inspiring the Design of Next-generation Neuromorphic Chips](https://arxiv.org/pdf/2404.03663v1)
 
@@ -215,7 +215,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 7](https://arxiv.org/pdf/2404.03663v1#page=7): "dataset currently, containing 300 classes and 107,646 samples,"
 
-### q020 (method)
+### q020 (method) - approved
 
 **Paper:** [ResT: An Efficient Transformer for Visual Recognition](https://arxiv.org/pdf/2105.13677v5)
 
@@ -227,7 +227,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 3](https://arxiv.org/pdf/2105.13677v5#page=3): "the proposed method is more ﬂexible and can process input images of arbitrary size without interpolation or ﬁne-tune."
 
-### q021 (table)
+### q021 (table) - approved
 
 **Paper:** [ResT: An Efficient Transformer for Visual Recognition](https://arxiv.org/pdf/2105.13677v5)
 
@@ -237,7 +237,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 7](https://arxiv.org/pdf/2105.13677v5#page=7): "ResT-Lite (Ours) 10.49 1.4 1246 77.2 (↑7.5) 93.7"
 
-### q022 (table)
+### q022 (table) - approved
 
 **Paper:** [Generative Iris Prior Embedded Transformer for Iris Restoration](https://arxiv.org/pdf/2407.00261v2)
 
@@ -247,7 +247,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 4](https://arxiv.org/pdf/2407.00261v2#page=4): "DeblurGANv2 0.9890 0.0492 0.6995 0.8659 0.9753 32.86 0.8785 15ms"
 
-### q023 (unanswerable)
+### q023 (unanswerable) - approved
 
 **Paper:** [Generative Iris Prior Embedded Transformer for Iris Restoration](https://arxiv.org/pdf/2407.00261v2)
 
