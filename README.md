@@ -1,6 +1,6 @@
 # Research Paper Analyzer
 
-Live Demo: [Try the app here](https://piyushsingghh-research-paper-analyzer-srcappinterface-2n1fyy.streamlit.app/))
+Live Demo: [Try the app here](https://piyushsingghh-research-paper-analyzer-srcappinterface-2n1fyy.streamlit.app/)
 
 An AI-powered research paper analysis tool, which allows users to upload any research paper in PDF format or choose from attached set of arXiv research papers, and ask natural language questions about them.
 
@@ -21,7 +21,7 @@ No need to scroll through a 15-page research paper to find one specific answer.
 # Key Features
 
 1- **Two modes:**
-  - Pick from a curated collection of transformer and NLP research papers that have already been indexed from arXiv.
+  - Pick from 50 papers from an arXiv search for "transformer", covering vision, NLP and other fields.
   - Upload your research paper in PDF format.
 
 2- **Answer questions about the research paper:**
@@ -35,15 +35,13 @@ No need to scroll through a 15-page research paper to find one specific answer.
   - Results: What are the results?
   - Summary: Give a short summary.
 
-4- **Question-aware search:**
+4- **Question-aware search (uploaded PDFs only):**
   - Problem/Summary: search abstract, introduction, etc.
   - Method: search early, mid, etc.
   - Results: search experiment, etc.
-  - This increases the accuracy of the answer.
 
-5- **Cache the results:**
-  - Results are computed once when the research paper is uploaded.
-  - If the user poses the same question again, the answer will appear quickly.
+5- **Session cache:**
+  - An uploaded PDF is processed once per session. Answers are not cached yet.
 
 ---
 
@@ -59,7 +57,7 @@ This project uses a **RAG (Retrieval-Augmented Generation) pipeline**
 3. **Cleaning:** Noisy chunks (figure captions, references, symbols) are filtered out
 4. **Embeddings:** Each chunk is converted to a 384-dim vector using SentenceTransformers
 5. **Retrieval:** User query is embedded and compared with chunk embeddings using cosine similarity
-6. **Answer Generation:** Top relevant chunks are sent to an LLM (LLaMA 3.1 via Groq) with a carefully designed prompt
+6. **Answer Generation:** Top relevant chunks are sent to an LLM (`openai/gpt-oss-20b` via Groq) with a carefully designed prompt
 7. **Citation:** Source page numbers and evidence chunks are displayed alongside the answer
 
 ---
@@ -70,9 +68,32 @@ This project uses a **RAG (Retrieval-Augmented Generation) pipeline**
  PDF Parsing  - PyMuPDF (fitz) 
  Embeddings  - SentenceTransformers (all-MiniLM-L6-v2) 
  Similarity Search  - NumPy cosine similarity 
- LLM  - LLaMA 3.1 8B via Groq API 
+ LLM  - openai/gpt-oss-20b via Groq API 
  Data Collection - arXiv API 
  Language - Python 
+
+---
+
+## Known Limits
+
+- Built-in mode searches only pages 1-2 of each paper.
+- About 80% of chunks are longer than the embedding model's 256-token limit, so their endings are ignored in search.
+- Accuracy has not been measured yet.
+
+The plan to measure and fix these is in the [design document](docs/superpowers/specs/2026-12-25-evaluation-first-rag-design.md).
+
+---
+
+## Run Locally
+
+Needs Python 3.11 or 3.12 and a [Groq API key](https://console.groq.com/keys).
+
+1. Create and activate a virtual environment: `python -m venv .venv`, then `.venv\Scripts\activate` on Windows or `source .venv/bin/activate` on macOS and Linux.
+2. `pip install -r requirements.txt`
+3. Create a `.env` file containing `GROQ_API_KEY=your_key`. Set `GROQ_MODEL` as well to use a different Groq model.
+4. `streamlit run src/app/interface.py`
+
+The paper PDFs are not stored in this repo. The app does not need them; `python src/scraper/download_pdfs.py` downloads them from arXiv.
 
 ---
 
