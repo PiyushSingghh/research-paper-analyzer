@@ -255,7 +255,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 **Answer:** not answered in the paper
 
-### q024 (problem)
+### q024 (problem) - approved
 
 **Paper:** [Geometric Algebra Transformer](https://arxiv.org/pdf/2305.18415v3)
 
@@ -265,7 +265,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 1](https://arxiv.org/pdf/2305.18415v3#page=1): "there is no single architecture that can be applied to such a wide variety of geometric types while respecting their symmetries."
 
-### q025 (results)
+### q025 (results) - approved
 
 **Paper:** [Geometric Algebra Transformer](https://arxiv.org/pdf/2305.18415v3)
 
@@ -275,7 +275,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 9](https://arxiv.org/pdf/2305.18415v3#page=9): "matching the performance of a Diffuser model or Transformer trained on the full dataset even when training only on 1% of the trajectories. 4.4 Scaling Finally, we study GATr’s computational"
 
-### q026 (problem)
+### q026 (problem) - approved
 
 **Paper:** [Faster Depth-Adaptive Transformers](https://arxiv.org/pdf/2004.13542v4)
 
@@ -287,7 +287,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 1](https://arxiv.org/pdf/2004.13542v4#page=1): "there is no explicit supervision to directly train the halting unit of"
 
-### q027 (unanswerable)
+### q027 (unanswerable) - approved
 
 **Paper:** [Faster Depth-Adaptive Transformers](https://arxiv.org/pdf/2004.13542v4)
 
@@ -295,7 +295,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 **Answer:** not answered in the paper
 
-### q028 (method)
+### q028 (method) - approved
 
 **Paper:** [STream3R: Scalable Sequential 3D Reconstruction with Causal Transformer](https://arxiv.org/pdf/2508.10893v1)
 
@@ -313,7 +313,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 9](https://arxiv.org/pdf/2508.10893v1#page=9): "directly attends to cached features of existing observations."
 
-### q029 (unanswerable)
+### q029 (unanswerable) - approved
 
 **Paper:** [STream3R: Scalable Sequential 3D Reconstruction with Causal Transformer](https://arxiv.org/pdf/2508.10893v1)
 
@@ -321,7 +321,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 **Answer:** not answered in the paper
 
-### q030 (results)
+### q030 (results) - approved
 
 **Paper:** [Thermodynamic Isomorphism of Transformers: A Lagrangian Approach to Attention Dynamics](https://arxiv.org/pdf/2602.08216v2)
 
@@ -335,7 +335,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 10](https://arxiv.org/pdf/2602.08216v2#page=10): "its peak consistently precedes the grokking transition in modular arithmetic tasks."
 
-### q031 (unanswerable)
+### q031 (unanswerable) - approved
 
 **Paper:** [Thermodynamic Isomorphism of Transformers: A Lagrangian Approach to Attention Dynamics](https://arxiv.org/pdf/2602.08216v2)
 
@@ -343,7 +343,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 **Answer:** not answered in the paper
 
-### q032 (method)
+### q032 (method) - approved
 
 **Paper:** [Stratified Transformer for 3D Point Cloud Segmentation](https://arxiv.org/pdf/2203.14508v1)
 
@@ -355,7 +355,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 2](https://arxiv.org/pdf/2203.14508v1#page=2): "both denser nearby points and sparser distant points are sampled to form the keys all together,"
 
-### q033 (table)
+### q033 (table) - approved
 
 **Paper:** [Stratified Transformer for 3D Point Cloud Segmentation](https://arxiv.org/pdf/2203.14508v1)
 
@@ -365,7 +365,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 7](https://arxiv.org/pdf/2203.14508v1#page=7): "Method Linear PointTrans block Max pool Avg pool KPConv mIoU 68.9 69.7 70.3 71.0 72.0 ∆"
 
-### q034 (table)
+### q034 (table) - approved
 
 **Paper:** [Retinex-guided Histogram Transformer for Mask-free Shadow Removal](https://arxiv.org/pdf/2504.14092v1)
 
@@ -375,7 +375,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 6](https://arxiv.org/pdf/2504.14092v1#page=6): "IFBlend [44] 271.9 103.8 ReHiT (Ours) 17.5 66.4 Table 2. Model complexity comparison"
 
-### q035 (unanswerable)
+### q035 (unanswerable) - approved
 
 **Paper:** [Retinex-guided Histogram Transformer for Mask-free Shadow Removal](https://arxiv.org/pdf/2504.14092v1)
 
