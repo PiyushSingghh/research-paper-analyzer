@@ -4,6 +4,7 @@ from sentence_transformers import SentenceTransformer
 import os
 from dotenv import load_dotenv
 from groq import Groq
+from src.config import GROQ_MODEL
 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -102,7 +103,7 @@ Return:
 """
 
     response = client.chat.completions.create(
-        model="llama-3.1-8b-instant",
+        model=GROQ_MODEL,
         messages=[
             {"role": "system", "content": "You answer research paper questions only from provided context."},
             {"role": "user", "content": prompt}
