@@ -6,7 +6,7 @@ from pathlib import Path
 from src.evaluate.metrics import contains_words, normalise
 
 TYPES = {"problem", "method", "results", "dataset", "table", "unanswerable"}
-SPLITS = {"dev", "test"}
+SPLITS = {"dev": 15, "test": 35}  # questions in each
 
 
 def load_questions(path="eval/questions.jsonl"):
@@ -57,6 +57,17 @@ def find_problems(questions, pages):
                 report(f"quote not found on page {item['page']}")
 
     return problems
+
+
+def ready_questions(questions, split):
+    """Return one split, or stop if it is incomplete or has unapproved questions."""
+    rows = [q for q in questions if q["split"] == split]
+    if len(rows) != SPLITS[split]:
+        raise SystemExit(f"{split} has {len(rows)} of {SPLITS[split]} questions")
+    unapproved = [q["id"] for q in rows if not q["approved"]]
+    if unapproved:
+        raise SystemExit(f"Not approved yet: {', '.join(unapproved)}")
+    return rows
 
 
 if __name__ == "__main__":

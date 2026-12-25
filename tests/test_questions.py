@@ -1,6 +1,6 @@
 import pytest
 
-from src.evaluate.questions import find_problems
+from src.evaluate.questions import find_problems, ready_questions
 
 QUOTE = "one two three four five six seven eight nine ten"
 PAGES = {"p1": {1: f"Start {QUOTE} end " + "word " * 50}}
@@ -46,3 +46,12 @@ def test_paper_in_both_splits_is_named():
     problems = find_problems([question(), question(id="q2", split="test")], PAGES)
     assert len(problems) == 1
     assert "q2" in problems[0]
+
+
+def test_scoring_needs_a_complete_approved_split():
+    ready = [question(id=f"q{n}", approved=True) for n in range(15)]
+    assert ready_questions(ready, "dev") == ready
+    with pytest.raises(SystemExit, match="14 of 15"):
+        ready_questions(ready[:14], "dev")
+    with pytest.raises(SystemExit, match="q3"):
+        ready_questions([{**q, "approved": q["id"] != "q3"} for q in ready], "dev")
