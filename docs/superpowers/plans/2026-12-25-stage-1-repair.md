@@ -151,5 +151,7 @@ python-dotenv==1.2.2
 Each of these needs Piyush's yes:
 
 - [ ] **Merge locally without losing PDFs:** run `git fetch . stage-1-repair:main`, then `git switch main`. This moves `main` first, so the switch deletes nothing. Check that the folder still holds 50 PDFs.
+  - Done before this step: `origin/main` had one extra commit (ef8d506), now merged into the branch. Without that, the push would be rejected.
+  - Checking out a commit from before this stage and coming back deletes the PDFs. Keep a copy outside the repo, or run `download_pdfs.py` again.
 - [ ] **Deploy:** Piyush checks that Streamlit Cloud uses Python 3.11 or 3.12 and that its `GROQ_API_KEY` secret is not the revoked key. Then push `main`, wake the demo and ask one question.
 - [ ] **Optional:** rewrite history to shrink the repo. This is a separate decision and is not part of this plan.
