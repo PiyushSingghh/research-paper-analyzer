@@ -1,0 +1,178 @@
+{
+  "summary": {
+    "n": 28,
+    "budget_hits": 12,
+    "hit_at_5": 14,
+    "mrr": 0.3059523809523809
+  },
+  "questions": [
+    {
+      "id": "q012",
+      "type": "results",
+      "rank": null,
+      "in_budget": false
+    },
+    {
+      "id": "q013",
+      "type": "dataset",
+      "rank": null,
+      "in_budget": false
+    },
+    {
+      "id": "q014",
+      "type": "problem",
+      "rank": 1,
+      "in_budget": true
+    },
+    {
+      "id": "q015",
+      "type": "dataset",
+      "rank": null,
+      "in_budget": false
+    },
+    {
+      "id": "q016",
+      "type": "problem",
+      "rank": 2,
+      "in_budget": true
+    },
+    {
+      "id": "q017",
+      "type": "method",
+      "rank": 3,
+      "in_budget": true
+    },
+    {
+      "id": "q018",
+      "type": "results",
+      "rank": 1,
+      "in_budget": true
+    },
+    {
+      "id": "q019",
+      "type": "dataset",
+      "rank": null,
+      "in_budget": false
+    },
+    {
+      "id": "q020",
+      "type": "method",
+      "rank": 5,
+      "in_budget": false
+    },
+    {
+      "id": "q021",
+      "type": "table",
+      "rank": null,
+      "in_budget": false
+    },
+    {
+      "id": "q022",
+      "type": "table",
+      "rank": null,
+      "in_budget": false
+    },
+    {
+      "id": "q024",
+      "type": "problem",
+      "rank": 5,
+      "in_budget": false
+    },
+    {
+      "id": "q025",
+      "type": "results",
+      "rank": null,
+      "in_budget": false
+    },
+    {
+      "id": "q026",
+      "type": "problem",
+      "rank": 1,
+      "in_budget": true
+    },
+    {
+      "id": "q028",
+      "type": "method",
+      "rank": 1,
+      "in_budget": true
+    },
+    {
+      "id": "q030",
+      "type": "results",
+      "rank": 1,
+      "in_budget": true
+    },
+    {
+      "id": "q032",
+      "type": "method",
+      "rank": 1,
+      "in_budget": true
+    },
+    {
+      "id": "q033",
+      "type": "table",
+      "rank": null,
+      "in_budget": false
+    },
+    {
+      "id": "q034",
+      "type": "table",
+      "rank": null,
+      "in_budget": false
+    },
+    {
+      "id": "q040",
+      "type": "problem",
+      "rank": 3,
+      "in_budget": true
+    },
+    {
+      "id": "q041",
+      "type": "problem",
+      "rank": 3,
+      "in_budget": true
+    },
+    {
+      "id": "q042",
+      "type": "method",
+      "rank": null,
+      "in_budget": false
+    },
+    {
+      "id": "q043",
+      "type": "method",
+      "rank": 3,
+      "in_budget": true
+    },
+    {
+      "id": "q044",
+      "type": "method",
+      "rank": null,
+      "in_budget": false
+    },
+    {
+      "id": "q045",
+      "type": "results",
+      "rank": null,
+      "in_budget": false
+    },
+    {
+      "id": "q046",
+      "type": "results",
+      "rank": 3,
+      "in_budget": true
+    },
+    {
+      "id": "q047",
+      "type": "results",
+      "rank": null,
+      "in_budget": false
+    },
+    {
+      "id": "q048",
+      "type": "dataset",
+      "rank": null,
+      "in_budget": false
+    }
+  ]
+}
