@@ -11,5 +11,5 @@ def test_summarise():
         {"type": "table", "rank": None, "in_budget": False},
     ]
     result = summarise(rows)
-    assert (result["n"], result["budget_hits"], result["hit_at_5"]) == (4, 1, 2)
+    assert (result["n"], result["budget_hits"], result["hit_at_5"], result["ceiling"]) == (4, 1, 2, 3)
     assert result["mrr"] == pytest.approx((1 + 1 / 4 + 1 / 6) / 4)
