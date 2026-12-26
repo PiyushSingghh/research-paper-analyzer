@@ -385,7 +385,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 ## Last 15 questions
 
-### q036 (problem, dev)
+### q036 (problem, dev) - approved
 
 **Paper:** [A Latent Transformer for Disentangled Face Editing in Images and Videos](https://arxiv.org/pdf/2106.11895v2)
 
@@ -396,7 +396,7 @@ For questions marked **not answered**, check that the paper really does not say.
 - [Page 2](https://arxiv.org/pdf/2106.11895v2#page=2): "Previous works regarding fa- cial attributes are extensive and mainly focus on images of limited resolution."
 - [Page 1](https://arxiv.org/pdf/2106.11895v2#page=1): "these approaches are lim- ited in resolution and generate noticeable artifacts on high resolution images."
 
-### q037 (method, dev)
+### q037 (method, dev) - approved
 
 **Paper:** [A Latent Transformer for Disentangled Face Editing in Images and Videos](https://arxiv.org/pdf/2106.11895v2)
 
@@ -407,7 +407,7 @@ For questions marked **not answered**, check that the paper really does not say.
 - [Page 5](https://arxiv.org/pdf/2106.11895v2#page=5): "We train a separate latent trans- former for each facial attribute."
 - [Page 3](https://arxiv.org/pdf/2106.11895v2#page=3): "For each attribute ak, a different Tk is trained."
 
-### q038 (results, dev)
+### q038 (results, dev) - approved
 
 **Paper:** [A Spark of Vision-Language Intelligence: 2-Dimensional Autoregressive Transformer for Efficient Finegrained Image Generation](https://arxiv.org/pdf/2410.01912v1)
 
@@ -417,7 +417,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 10](https://arxiv.org/pdf/2410.01912v1#page=10): "increased depth doesn’t improve ImageNet generation fidelity, possibly due to the larger sampling space."
 
-### q039 (unanswerable, dev)
+### q039 (unanswerable, dev) - approved
 
 **Paper:** [DnSwin: Toward Real-World Denoising via Continuous Wavelet Sliding-Transformer](https://arxiv.org/pdf/2207.13861v2)
 
@@ -425,7 +425,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 **Answer:** not answered in the paper
 
-### q040 (problem, test)
+### q040 (problem, test) - approved
 
 **Paper:** [Retinex-guided Histogram Transformer for Mask-free Shadow Removal](https://arxiv.org/pdf/2504.14092v1)
 
@@ -436,7 +436,7 @@ For questions marked **not answered**, check that the paper really does not say.
 - [Page 1](https://arxiv.org/pdf/2504.14092v1#page=1): "many existing approaches rely on shadow masks that are difficult to obtain, limit- ing their generalization to real-world scenes."
 - [Page 2](https://arxiv.org/pdf/2504.14092v1#page=2): "these methods face challenges in acquiring accurate shadow masks, especially in complex real-world scenes where man- ual annotations or automatic predictions may be unreliable."
 
-### q041 (problem, test)
+### q041 (problem, test) - approved
 
 **Paper:** [STream3R: Scalable Sequential 3D Reconstruction with Causal Transformer](https://arxiv.org/pdf/2508.10893v1)
 
@@ -446,7 +446,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 1](https://arxiv.org/pdf/2508.10893v1#page=1): "multi-view reconstruction either depend on expensive global optimization or rely on simplistic memory mechanisms that scale poorly with sequence length."
 
-### q042 (method, test)
+### q042 (method, test) - approved
 
 **Paper:** [BloomNet: A Robust Transformer based model for Bloom's Learning Outcome Classification](https://arxiv.org/pdf/2108.07249v1)
 
@@ -456,7 +456,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 3](https://arxiv.org/pdf/2108.07249v1#page=3): "We use POS (Part-Of-Speech) and NER (Named Entity Recognition) information coming from a trained model for POS and NER tasks respectively."
 
-### q043 (method, test)
+### q043 (method, test) - approved
 
 **Paper:** [Generative Iris Prior Embedded Transformer for Iris Restoration](https://arxiv.org/pdf/2407.00261v2)
 
@@ -467,7 +467,7 @@ For questions marked **not answered**, check that the paper really does not say.
 - [Page 1](https://arxiv.org/pdf/2407.00261v2#page=1): "we pretrain an iris generative adversarial net- work (GAN) to obtain the rich iris prior, and incorporate it into the iris restoration process with our iris feature modulator."
 - [Page 1](https://arxiv.org/pdf/2407.00261v2#page=1): "We pretrain an iris GAN as a generative iris prior and incorporate features of multi-resolution images using our iris feature modulator."
 
-### q044 (method, test)
+### q044 (method, test) - approved
 
 **Paper:** [Spike-driven Transformer V2: Meta Spiking Neural Network Architecture Inspiring the Design of Next-generation Neuromorphic Chips](https://arxiv.org/pdf/2404.03663v1)
 
@@ -477,7 +477,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 6](https://arxiv.org/pdf/2404.03663v1#page=6): "Membrane Shortcut (MS) makes a shortcut between the membrane potential of neurons, and can achieve identity mapping with spike-driven (Hu et al., 2024). We use MS in this work"
 
-### q045 (results, test)
+### q045 (results, test) - approved
 
 **Paper:** [Glance-and-Gaze Vision Transformer](https://arxiv.org/pdf/2106.02277v1)
 
@@ -487,7 +487,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 7](https://arxiv.org/pdf/2106.02277v1#page=7): "GG-T achieves 46.4% mIoU with single-scale testing, which surpasses ResNet50, PVT-Small, Swin- T’s multi-scale testing results"
 
-### q046 (results, test)
+### q046 (results, test) - approved
 
 **Paper:** [Faster Depth-Adaptive Transformers](https://arxiv.org/pdf/2004.13542v4)
 
@@ -501,7 +501,7 @@ For questions marked **not answered**, check that the paper really does not say.
 - [Page 7](https://arxiv.org/pdf/2004.13542v4#page=7): "both of our approaches run about 7x faster than the ﬁxed-layer baseline"
 - [Page 7](https://arxiv.org/pdf/2004.13542v4#page=7): "our approaches can speed up the vanilla Trans- former (up to 7x) while preserving high accuracy."
 
-### q047 (results, test)
+### q047 (results, test) - approved
 
 **Paper:** [ResT: An Efficient Transformer for Visual Recognition](https://arxiv.org/pdf/2105.13677v5)
 
@@ -511,7 +511,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 - [Page 7](https://arxiv.org/pdf/2105.13677v5#page=7): "+0.3% for ResT-Large (83.6%) over Swin-S(83.3%) using 224 × 224 input."
 
-### q048 (dataset, test)
+### q048 (dataset, test) - approved
 
 **Paper:** [Geometric Algebra Transformer](https://arxiv.org/pdf/2305.18415v3)
 
@@ -522,7 +522,7 @@ For questions marked **not answered**, check that the paper really does not say.
 - [Page 8](https://arxiv.org/pdf/2305.18415v3#page=8): "meshes are large (around 7000 nodes in our data) and datasets typically small (we work with 1600 training meshes)."
 - [Page 22](https://arxiv.org/pdf/2305.18415v3#page=22): "It consists of 2000 meshes of human arteries, of which 1600 are used for training the remaining for validation and evaluation. Each mesh has around 7000 nodes."
 
-### q049 (unanswerable, test)
+### q049 (unanswerable, test) - approved
 
 **Paper:** [Stratified Transformer for 3D Point Cloud Segmentation](https://arxiv.org/pdf/2203.14508v1)
 
@@ -530,7 +530,7 @@ For questions marked **not answered**, check that the paper really does not say.
 
 **Answer:** not answered in the paper
 
-### q050 (unanswerable, test)
+### q050 (unanswerable, test) - approved
 
 **Paper:** [MST++: Multi-stage Spectral-wise Transformer for Efficient Spectral Reconstruction](https://arxiv.org/pdf/2204.07908v1)
 
