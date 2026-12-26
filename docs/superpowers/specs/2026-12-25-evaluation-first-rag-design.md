@@ -43,7 +43,7 @@ React, user accounts, chat history, agents, LangChain, a vector database, and qu
 **Question set:** 50 questions in `eval/questions.jsonl`: 40 answerable and 10 that the paper does not answer. They cover problem, method, results, datasets and values in tables.
 
 - Each answerable question stores the paper ID, reference answer, page and a short quote as evidence, copied exactly from the extracted text.
-- Claude drafts candidates worded differently from the paper. Piyush checks every one against the PDF and writes at least 15 personally.
+- Claude drafts candidates worded differently from the paper. Piyush reviews and approves every one. (Changed 2026-12-26: Piyush asked Claude to draft all 50 instead of writing 15. The README must say so.)
 - Split by paper: 15 development questions for tuning (12 answerable) and 35 test questions for reporting (28 answerable). No paper appears in both.
 
 **Retrieval scores**

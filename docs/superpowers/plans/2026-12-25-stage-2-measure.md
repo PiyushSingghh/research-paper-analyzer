@@ -14,7 +14,7 @@
 
 - Do not change `src/app`, `src/parser` or `src/rag`. This stage measures; it does not improve.
 - 50 questions: 40 answerable, 10 unanswerable. Development: 15 (12 + 3). Test: 35 (28 + 7).
-- No paper appears in both splits. Piyush approves every question and writes at least 15.
+- No paper appears in both splits. Claude drafts every question and Piyush approves each one.
 - Hit: a chunk contains at least 80% of an evidence quote as one continuous run of words, after normalising spaces and case.
 - Report counts with percentages. The baseline is built-in mode with only the retired LLM replaced.
 - Judge: `openai/gpt-oss-120b`. App model: `src.config.GROQ_MODEL`.
@@ -117,11 +117,11 @@ def test_budget_includes_the_whole_hit_chunk():
 
 **Files:** Create `eval/questions.jsonl`, `eval/REVIEW.md`
 
-- [ ] **Step 1:** Claude drafts up to 35 questions from the papers, never looking at what the app retrieves. Questions use different wording from the paper. For unanswerable ones, Claude searches the full text to confirm the answer is absent.
+- [ ] **Step 1:** Claude drafts all 50 questions from the papers, never looking at what the app retrieves. Questions use different wording from the paper. For unanswerable ones, Claude searches the full text to confirm the answer is absent.
 - [ ] **Step 2:** Claude writes `eval/REVIEW.md`: for each question, the type, question, reference answer, quotes, and a link to the page (`https://arxiv.org/pdf/<paper_id>#page=<n>`). Development questions come first.
 - [ ] **Step 3:** Piyush checks each one: is the question clear, is the answer right, is the quote really on that page? Piyush replies with approvals and corrections by ID.
-- [ ] **Step 4:** Piyush writes at least 15 questions, including at least 3 unanswerable ones, giving paper, question, answer and page. Claude says which papers and types are still needed, finds the exact quote, and shows it to Piyush for approval.
-- [ ] **Step 5:** Run `python -m src.evaluate.questions`. Expected: no problems, 50 approved, at least 15 by Piyush, and counts matching the question mix table.
+- [ ] **Step 4:** Changed 2026-12-26 at Piyush's request: Claude also drafts the last 15 (q036 to q050), including 3 unanswerable ones, and Piyush approves them.
+- [ ] **Step 5:** Run `python -m src.evaluate.questions`. Expected: no problems, 50 approved, and counts matching the question mix table.
 - [ ] **Step 6:** Commit: `feat: add 50 checked evaluation questions`. From here the test questions are frozen. A later correction needs its own commit that gives the reason, and every version is scored again.
 
 ### Task 3: Score retrieval
@@ -186,5 +186,5 @@ def test_summarise():
 - [ ] **Step 1:** From the judged test answers, pick 20 with `random.Random(42)`. If there are fewer than 20, use all of them and add judged development answers; say in the README how many were labelled. Write them to `eval/to_label.md` without the judge's verdicts.
 - [ ] **Step 2:** Piyush marks each one correct or incorrect before seeing any verdict. Save the marks in `human_labels.json`.
 - [ ] **Step 3:** Report agreement as a count and list every disagreement. If the judge agrees on fewer than 85% (17 of 20), correct the judge's instructions using development answers, rerun, and report both attempts.
-- [ ] **Step 4:** Add an **Evaluation** section to the README: the baseline table with counts, how the questions were made, the split, judge agreement, that one test question is worth about 3.6 points, and the two commands. Replace "Accuracy has not been measured yet" with a link to it.
+- [ ] **Step 4:** Add an **Evaluation** section to the README: the baseline table with counts, how the questions were made (drafted by Claude, reviewed by Piyush), the split, judge agreement, that one test question is worth about 3.6 points, and the two commands. Replace "Accuracy has not been measured yet" with a link to it.
 - [ ] **Step 5:** Run the full test suite, then an independent review of the branch. Commit: `docs: publish baseline results`. Merging needs Piyush's yes.
