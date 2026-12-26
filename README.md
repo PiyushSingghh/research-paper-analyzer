@@ -1,131 +1,125 @@
 # Research Paper Analyzer
 
-Live Demo: [Try the app here](https://piyushsingghh-research-paper-analyzer-srcappinterface-2n1fyy.streamlit.app/)
+[![Tests](https://github.com/PiyushSingghh/research-paper-analyzer/actions/workflows/tests.yml/badge.svg)](https://github.com/PiyushSingghh/research-paper-analyzer/actions/workflows/tests.yml)
 
-An AI-powered research paper analysis tool, which allows users to upload any research paper in PDF format or choose from attached set of arXiv research papers, and ask natural language questions about them.
+Ask a question about a research paper and get a short answer with the page it came from. Choose one of 50 built-in arXiv papers or upload your own PDF.
 
-# What Problem Does This Solve?
+**[Try the live demo](https://piyushsingghh-research-paper-analyzer-srcappinterface-2n1fyy.streamlit.app/)**
 
-Reading research papers can be boring, especially when you want to find answers to a specific questions in the paper.
+This is a retrieval-augmented generation (RAG) project built without LangChain or a vector database, so every step is visible in the code. The search was improved by measuring it: on 28 unseen test questions, **the right passage reaches the language model for 71% of questions, up from 43%**.
 
-**What can I do with the Research Paper Analyzer?**
+## How it works
 
-1- Upload a research paper in PDF format.
-2- Ask questions about the research paper in English.
-3- Receive answers to those questions in English, along with page numbers from the research paper.
+```mermaid
+flowchart LR
+    PDF[PDF] --> Ingest["ingest.py<br/>200-word chunks<br/>with page numbers"]
+    Ingest --> Embed["MiniLM<br/>embeddings"]
+    Q[Question] --> Search["retrieve.py<br/>20 closest chunks"]
+    Embed --> Search
+    Search --> Rerank["Cross-encoder<br/>reranks them"]
+    Rerank --> Budget["Best chunks,<br/>up to 1,000 tokens"]
+    Budget --> LLM["answer.py<br/>gpt-oss-20b on Groq"]
+    LLM --> A["Answer with<br/>page numbers"]
+```
 
-No need to scroll through a 15-page research paper to find one specific answer.
+1. **Ingest:** PyMuPDF reads the text. Each page is split into chunks of 200 words that overlap by 50, so a sentence cut at one edge is whole in the next chunk.
+2. **Search:** the question and chunks are turned into vectors, and the 20 chunks closest in meaning are kept.
+3. **Rerank:** a slower, more accurate model reads the question together with each of those 20 chunks and puts them in order.
+4. **Answer:** the best chunks go to the language model, which must answer only from them, name the page, or say it could not find the answer.
 
----
+The Streamlit app and the FastAPI service use the same code.
 
-# Key Features
+## Evaluation
 
-1- **Two modes:**
-  - Pick from 50 papers from an arXiv search for "transformer", covering vision, NLP and other fields.
-  - Upload your research paper in PDF format.
+### Search
 
-2- **Answer questions about the research paper:**
-  - Answers are based on the content of the research paper.
-  - Answers are supported by page numbers from the research paper.
-  - Retrieved chunks of the research paper are displayed.
+The score is the share of questions whose evidence is within the first 1,000 retrieved tokens, which is about what the language model is shown.
 
-3- **Quick action buttons:**
-  - Problem: What problem is the research paper solving?
-  - Method: What method does the research paper propose?
-  - Results: What are the results?
-  - Summary: Give a short summary.
+| Version | Development (12) | **Test (28)** | Test MRR | Search time |
+|---|---|---|---|---|
+| Original app: pages 1-2 only | 2 (17%) | 12 (43%) | 0.31 | 8 ms |
+| Whole paper | 6 (50%) | 15 (54%) | 0.38 | 8 ms |
+| + section-based chunks | 7 (58%) | 16 (57%) | 0.43 | 8 ms |
+| + `bge-small-en-v1.5` embeddings | 7 (58%) | 12 (43%) | 0.44 | 14 ms |
+| + hybrid search with BM25 | 7 (58%) | 16 (57%) | 0.59 | 12 ms |
+| **+ reranking (used in the app)** | **11 (92%)** | **20 (71%)** | **0.63** | 746 ms |
 
-4- **Question-aware search (uploaded PDFs only):**
-  - Problem/Summary: search abstract, introduction, etc.
-  - Method: search early, mid, etc.
-  - Results: search experiment, etc.
+Each "+" row adds one change to "Whole paper". MRR is higher when the first correct chunk is nearer the top. Times are medians on a laptop CPU.
 
-5- **Session cache:**
-  - An uploaded PDF is processed once per session. Answers are not cached yet.
+**Why the original failed:** every question whose evidence was never found had its answer on page 3 or later, and the app only searched pages 1 and 2.
 
----
+**What did not clearly help:** section-based chunks, bge embeddings and hybrid search each gained only one development question. The rule, [written before the results](docs/superpowers/plans/2026-12-26-stages-3-to-5.md), was to keep a change only if it gained at least two. Reranking costs about 0.7 seconds per question and was worth it.
 
-##  How It Works
+### Answers
 
-This project uses a **RAG (Retrieval-Augmented Generation) pipeline**
+The final app's answers are still being scored on the test questions, so no answer score is published yet.
 
+### How it was measured
 
-### Step-by-step:
+- 50 questions on 17 papers: 40 with an answer in the paper and 10 without. Claude drafted them and Piyush reviewed and approved them. Each answer has an exact quote and page as evidence.
+- Papers are split between development questions, used for every decision, and test questions, scored only after the search design was final. No paper is in both.
+- With 28 test questions, one question is worth about 3.6 points, so small differences mean little.
 
-1. **Text Extraction:** PyMuPDF extracts text page-by-page from PDFs
-2. **Chunking:** Long text is split into ~200-word chunks with 50-word overlap
-3. **Cleaning:** Noisy chunks (figure captions, references, symbols) are filtered out
-4. **Embeddings:** Each chunk is converted to a 384-dim vector using SentenceTransformers
-5. **Retrieval:** User query is embedded and compared with chunk embeddings using cosine similarity
-6. **Answer Generation:** Top relevant chunks are sent to an LLM (`openai/gpt-oss-20b` via Groq) with a carefully designed prompt
-7. **Citation:** Source page numbers and evidence chunks are displayed alongside the answer
+Reproduce it:
 
----
+```
+python -m src.evaluate.retrieval --split test
+python -m src.evaluate.answers --split test --name my-run
+```
 
-##  Tech Stack
+The first needs no API key. The original app's answers were scored with the code at commit `1f07df8`.
 
- UI  - Streamlit 
- PDF Parsing  - PyMuPDF (fitz) 
- Embeddings  - SentenceTransformers (all-MiniLM-L6-v2) 
- Similarity Search  - NumPy cosine similarity 
- LLM  - openai/gpt-oss-20b via Groq API 
- Data Collection - arXiv API 
- Language - Python 
+## Known limits
 
----
+- Tables are the weakest area: evidence was found for 1 of 4 table questions. PDF text extraction loses table layout, and the noise filter drops chunks that begin with "Table" or are mostly numbers.
+- Scanned PDFs are not supported, because they contain images instead of text.
+- Each question is about one paper.
+- Groq's free plan allowed 100 requests a day for this model when tested, so the demo can run out.
+- Uploads to the API are kept in memory and lost on restart.
 
-## Known Limits
+## Run it
 
-- Built-in mode searches only pages 1-2 of each paper.
-- About 80% of chunks are longer than the embedding model's 256-token limit, so their endings are ignored in search.
-- Accuracy has not been measured yet.
+Needs Python 3.11 or 3.12 and a free [Groq API key](https://console.groq.com/keys).
 
-The plan to measure and fix these is in the [design document](docs/superpowers/specs/2026-12-25-evaluation-first-rag-design.md).
+```
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
 
----
+On macOS and Linux, activate with `source .venv/bin/activate`. Create a file named `.env` containing `GROQ_API_KEY=your_key`, then start the app:
 
-## Run Locally
+```
+streamlit run src/app/interface.py
+```
 
-Needs Python 3.11 or 3.12 and a [Groq API key](https://console.groq.com/keys).
+**API:** run `uvicorn src.api:app` and open http://localhost:8000/docs.
 
-1. Create and activate a virtual environment: `python -m venv .venv`, then `.venv\Scripts\activate` on Windows or `source .venv/bin/activate` on macOS and Linux.
-2. `pip install -r requirements.txt`
-3. Create a `.env` file containing `GROQ_API_KEY=your_key`. Set `GROQ_MODEL` as well to use a different Groq model.
-4. `streamlit run src/app/interface.py`
+| Endpoint | Purpose |
+|---|---|
+| `GET /papers` | List the built-in papers |
+| `POST /documents` | Upload a PDF and get its ID |
+| `POST /ask` | Ask a question about a paper |
 
-The paper PDFs are not stored in this repo. The app does not need them; `python src/scraper/download_pdfs.py` downloads them from arXiv.
+**API in Docker:** `docker build -t analyzer .`, then `docker run -p 8000:8000 --env-file .env analyzer`.
 
----
+**Tests:** `pip install -r requirements-dev.txt`, then `pytest`. They need no network or API key, and run on every push.
 
-## Project Structure
+## Project structure
 
-research-paper-analyzer/
-│
-├── data/
-│ ├── raw/
-│ │ ├── metadata/ # arXiv paper metadata CSV
-│ │ └── pdfs/ # downloaded paper PDFs
-│ ├── processed/
-│ │ ├── extracted_text/ # page-wise extracted text
-│ │ ├── chunks/ # chunked text
-│ │ └── cleaned_chunks/ # cleaned chunks
-│ └── vector_store/ # embeddings and metadata
-│
-├── src/
-│ ├── app/
-│ │ └── interface.py # Streamlit UI
-│ ├── parser/
-│ │ ├── extract_all_pdfs.py
-│ │ ├── chunk_papers.py
-│ │ └── clean_chunks.py
-│ ├── rag/
-│ │ ├── rag_pipeline.py # built-in paper retrieval + answer
-│ │ ├── upload_pipeline.py # uploaded PDF processing
-│ │ └── create_embeddings.py
-│ └── scraper/
-│ ├── save_arxiv_metadata.py
-│ └── download_pdfs.py
-│
-├── .gitignore
-├── requirements.txt
-└── README.md
+```
+src/
+  ingest.py      PDF to chunks
+  retrieve.py    search and reranking
+  answer.py      prompt, language model and error messages
+  library.py     built-in papers and uploads
+  api.py         FastAPI service
+  app/           Streamlit interface
+  evaluate/      questions, scoring and the search ideas that were not used
+  parser/, scraper/   scripts that collected the 50 papers
+eval/            questions and results
+data/            paper text and the search index
+tests/
+```
+
+To rebuild the search index, run `python -m src.library`.

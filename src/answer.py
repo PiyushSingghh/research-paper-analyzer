@@ -63,7 +63,7 @@ def stream_answer(question, chunks):
     except groq.AuthenticationError as error:
         raise AnswerError("Groq rejected the API key. Check GROQ_API_KEY.") from error
     except groq.RateLimitError as error:
-        raise AnswerError("Groq's free limit was reached. Wait a minute and try again.") from error
+        raise AnswerError("Groq's free limit was reached. It resets gradually, so try again in about 15 minutes.") from error
     except groq.APITimeoutError as error:
         raise AnswerError("Groq took too long to reply. Try again.") from error
     except groq.APIError as error:
