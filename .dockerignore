@@ -1,0 +1,6 @@
+*
+!src
+!data/index
+!data/raw/metadata
+!requirements.txt
+**/__pycache__

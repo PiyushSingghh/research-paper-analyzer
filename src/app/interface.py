@@ -1,172 +1,85 @@
 import sys
-import os
-import tempfile
+from pathlib import Path
 
-# Get the project root directory
-current_dir = os.path.dirname(os.path.abspath(__file__))
-project_root = os.path.abspath(os.path.join(current_dir, "..", ".."))
-sys.path.append(project_root)
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # Streamlit runs this file on its own
 
 import streamlit as st
-from src.rag.rag_pipeline import retrieve_chunks, generate_answer, get_available_papers
-from src.rag.upload_pipeline import (
-    process_uploaded_pdf,
-    retrieve_from_uploaded_pdf,
-    generate_answer_from_uploaded_pdf,
-    extract_uploaded_pdf_metadata
-)
+
+from src.answer import AnswerError, cited_pages, stream_answer
+from src.library import UploadError, built_in_papers, content_id, find_context, index_upload, load_index
+
+QUICK_QUESTIONS = {
+    "Problem": "What problem does the paper address?",
+    "Method": "What method does the paper propose?",
+    "Results": "What are the main results of the paper?",
+    "Summary": "Give a short summary of this paper.",
+}
 
 st.set_page_config(page_title="Research Paper Analyzer", layout="wide")
+st.title("Research Paper Analyzer")
+st.write("Ask a question about a research paper and get an answer with page numbers.")
 
-st.title(" Research Paper Analyzer")
-st.write("Analyze built-in research papers or upload your own PDF.")
 
-# -------------------------
-# MODE SELECTION
-# -------------------------
-mode = st.radio("Choose Mode", ["Built-in Papers", "Upload PDF"])
+@st.cache_resource(max_entries=10, show_spinner="Reading the PDF...")
+def index_cached(data):
+    return index_upload(data)
 
-# -------------------------
-# COMMON QUESTION UI
-# -------------------------
-st.subheader("Quick Actions")
 
-col1, col2, col3, col4 = st.columns(4)
+def choose_paper():
+    """Return the paper's ID, its content and its arXiv link, or None while nothing is chosen."""
+    if st.radio("Paper", ["Built-in papers", "Upload a PDF"], horizontal=True) == "Built-in papers":
+        titles = built_in_papers()
+        paper_id = st.selectbox("Choose a paper", list(titles), format_func=lambda i: f"{titles[i]} ({i})")
+        return paper_id, load_index()[paper_id], f"https://arxiv.org/pdf/{paper_id}"
 
-if col1.button("Problem"):
-    st.session_state["query"] = "What problem does the paper address?"
+    file = st.file_uploader("Upload a PDF", type=["pdf"])
+    if file is None:
+        st.info("Upload a PDF to ask about it.")
+        return None
+    data = file.getvalue()
+    try:
+        return content_id(data), index_cached(data), None
+    except UploadError as error:
+        st.error(str(error))
+        return None
 
-if col2.button("Method"):
-    st.session_state["query"] = "What method does the paper propose?"
 
-if col3.button("Results"):
-    st.session_state["query"] = "What are the main results of the paper?"
+def show_sources(answer, chunks, link):
+    pages = cited_pages(answer, chunks)
+    if pages:
+        names = [f"[Page {page}]({link}#page={page})" if link else f"Page {page}" for page in pages]
+        st.markdown("**Cited pages:** " + ", ".join(names))
+    st.subheader("Text the answer was based on")
+    for chunk in chunks:
+        with st.expander(f"Page {chunk['page']}"):
+            st.text(chunk["text"])
 
-if col4.button("Summary"):
-    st.session_state["query"] = "Give a short summary of this paper."
 
-if "query" not in st.session_state:
-    st.session_state["query"] = "What problem does the paper address?"
+chosen = choose_paper()
 
-# -------------------------
-# BUILT-IN PAPERS MODE
-# -------------------------
-if mode == "Built-in Papers":
-    papers = get_available_papers()
+st.session_state.setdefault("question", QUICK_QUESTIONS["Problem"])
+for column, (label, text) in zip(st.columns(4), QUICK_QUESTIONS.items()):
+    if column.button(label, width="stretch"):
+        st.session_state["question"] = text
+question = st.text_area("Your question", key="question", max_chars=1000).strip()
 
-    paper_options = {
-        f"{paper['title']} ({paper['paper_id']})": paper["paper_id"]
-        for paper in papers
-    }
-
-    selected_paper_label = st.selectbox("Select a Paper", list(paper_options.keys()))
-    paper_id = paper_options[selected_paper_label]
-
-    st.write(f"**Selected Paper ID:** {paper_id}")
-
-    query = st.text_area("Ask your question", value=st.session_state["query"], key="built_in_query")
-    st.session_state["query"] = query
-
-    if st.button("Get Answer", key="built_in_answer"):
-        if not query.strip():
-            st.warning("Please enter a question.")
-        else:
-            with st.spinner("Retrieving relevant chunks..."):
-                top_chunks, source_pages = retrieve_chunks(paper_id, query)
-
-            if not top_chunks:
-                st.error("No relevant chunks found for this paper ID.")
-            else:
-                with st.spinner("Generating answer..."):
-                    answer = generate_answer(query, top_chunks)
-
-                st.subheader("Answer")
-                st.write(answer)
-
-                st.subheader("Source Pages")
-                pretty_pages = ", ".join([f"Page {p}" for p in source_pages])
-                st.write(pretty_pages)
-
-                st.subheader("Retrieved Chunks")
-                for i, chunk in enumerate(top_chunks, start=1):
-                    with st.expander(f"Chunk {i} | Page {chunk['page_num']}"):
-                        st.write(chunk["text"])
-
-# -------------------------
-# UPLOAD PDF MODE
-# -------------------------
-else:
-    uploaded_file = st.file_uploader("Upload a PDF", type=["pdf"])
-
-    query = st.text_area("Ask your question", value=st.session_state["query"], key="upload_query")
-    st.session_state["query"] = query
-
-    if uploaded_file is not None:
-        st.success(f"Uploaded: {uploaded_file.name}")
-
-        # initialize session state
-        if "uploaded_pdf_name" not in st.session_state:
-            st.session_state["uploaded_pdf_name"] = None
-        if "uploaded_chunks" not in st.session_state:
-            st.session_state["uploaded_chunks"] = None
-        if "uploaded_embeddings" not in st.session_state:
-            st.session_state["uploaded_embeddings"] = None
-        if "uploaded_metadata" not in st.session_state:
-            st.session_state["uploaded_metadata"] = None
-
-        # process only if this is a new uploaded file
-        if st.session_state["uploaded_pdf_name"] != uploaded_file.name:
-            with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as tmp_file:
-                tmp_file.write(uploaded_file.read())
-                temp_pdf_path = tmp_file.name
-
-            try:
-                with st.spinner("Processing uploaded PDF..."):
-                    chunks, embeddings = process_uploaded_pdf(temp_pdf_path)
-                    pdf_metadata = extract_uploaded_pdf_metadata(temp_pdf_path, chunks)
-
-                st.session_state["uploaded_pdf_name"] = uploaded_file.name
-                st.session_state["uploaded_chunks"] = chunks
-                st.session_state["uploaded_embeddings"] = embeddings
-                st.session_state["uploaded_metadata"] = pdf_metadata
-
-            finally:
-                if os.path.exists(temp_pdf_path):
-                    os.remove(temp_pdf_path)
-
-        if st.session_state["uploaded_metadata"] is not None:
-            meta = st.session_state["uploaded_metadata"]
-            st.subheader("Uploaded PDF Info")
-            st.write(f"**Detected Title:** {meta['title']}")
-            st.write(f"**Total Pages:** {meta['total_pages']}")
-            st.write(f"**Total Chunks Indexed:** {meta['total_chunks']}")
-
-        if st.button("Analyze Uploaded PDF", key="upload_answer"):
-            if not query.strip():
-                st.warning("Please enter a question.")
-            else:
-                chunks = st.session_state["uploaded_chunks"]
-                embeddings = st.session_state["uploaded_embeddings"]
-
-                with st.spinner("Retrieving relevant chunks..."):
-                    top_chunks, source_pages = retrieve_from_uploaded_pdf(query, chunks, embeddings)
-
-                if not top_chunks:
-                    st.error("No relevant chunks found in uploaded PDF.")
-                else:
-                    with st.spinner("Generating answer..."):
-                        answer = generate_answer_from_uploaded_pdf(query, top_chunks)
-
-                    st.subheader("Answer")
-                    st.write(answer)
-
-                    st.subheader("Source Pages")
-                    pretty_pages = ", ".join([f"Page {p}" for p in source_pages])
-                    st.write(pretty_pages)
-
-                    st.subheader("Retrieved Chunks")
-                    for i, chunk in enumerate(top_chunks, start=1):
-                        with st.expander(f"Chunk {i} | Page {chunk['page_num']}"):
-                            st.write(chunk["text"])
+if st.button("Get answer", type="primary", disabled=chosen is None):
+    if not question:
+        st.warning("Please enter a question.")
+        st.stop()
+    paper_id, paper, link = chosen
+    answers = st.session_state.setdefault("answers", {})  # repeated questions cost nothing
+    st.subheader("Answer")
+    if (paper_id, question) in answers:
+        answer, chunks = answers[paper_id, question]
+        st.markdown(answer)
     else:
-        st.info("Please upload a PDF file to analyze.")
+        with st.spinner("Searching the paper..."):
+            chunks = find_context(paper, question)
+        try:
+            answer = st.write_stream(stream_answer(question, chunks))
+        except AnswerError as error:
+            st.error(str(error))
+            st.stop()
+        answers[paper_id, question] = answer, chunks
+    show_sources(answer, chunks, link)
