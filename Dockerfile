@@ -12,7 +12,7 @@ COPY data/index data/index
 COPY data/raw/metadata data/raw/metadata
 
 # Download the models while building, so the first question is not slow.
-RUN python -c "from src.retrieve import load_embedder, load_reranker; load_embedder(); load_reranker()" \
+RUN python -c "from src.retrieve import EMBEDDER, load_embedder, load_reranker; load_embedder(EMBEDDER); load_reranker()" \
     && useradd app
 USER app
 

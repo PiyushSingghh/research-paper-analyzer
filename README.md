@@ -57,7 +57,7 @@ The final app's answers are still being scored on the test questions, so no answ
 ### How it was measured
 
 - 50 questions on 17 papers: 40 with an answer in the paper and 10 without. Claude drafted them and Piyush reviewed and approved them. Each answer has an exact quote and page as evidence.
-- Papers are split between development questions, used for every decision, and test questions, scored only after the search design was final. No paper is in both.
+- Papers are split between development questions, used for every decision, and test questions, used only for reporting. No paper is in both. The original app was scored on the test questions first, as the baseline. The new versions were scored on them once, after the design was final.
 - With 28 test questions, one question is worth about 3.6 points, so small differences mean little.
 
 Reproduce it:
@@ -72,7 +72,8 @@ The first needs no API key. The original app's answers were scored with the code
 ## Known limits
 
 - Tables are the weakest area: evidence was found for 1 of 4 table questions. PDF text extraction loses table layout, and the noise filter drops chunks that begin with "Table" or are mostly numbers.
-- Scanned PDFs are not supported, because they contain images instead of text.
+- About 80% of chunks are longer than the 256 tokens MiniLM can read, so their endings do not count in the first search step.
+- Scanned PDFs are not supported, because they contain images instead of text. Slides with very little text per page are refused too.
 - Each question is about one paper.
 - Groq's free plan allowed 100 requests a day for this model when tested, so the demo can run out.
 - Uploads to the API are kept in memory and lost on restart.

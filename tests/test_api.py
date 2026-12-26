@@ -56,6 +56,17 @@ def test_bad_uploads_are_explained(client, data, message):
     assert response.status_code == 422 and message in response.json()["detail"]
 
 
+@pytest.mark.parametrize("limit, message", [("MAX_UPLOAD_PAGES", "pages"), ("MAX_UPLOAD_CHUNKS", "too much text")])
+def test_heavy_pdfs_are_refused_before_the_slow_work(client, monkeypatch, limit, message):
+    def too_slow(texts):
+        raise AssertionError("the PDF should be refused before this")
+
+    monkeypatch.setattr(library, limit, 0)
+    monkeypatch.setattr(library, "embed", too_slow)
+    response = upload(client, pdf("The model has ten layers. " * 20))
+    assert response.status_code == 422 and message in response.json()["detail"]
+
+
 def test_large_upload_is_refused(client, monkeypatch):
     monkeypatch.setattr(library, "MAX_UPLOAD_MB", 0)
     assert "larger" in upload(client, pdf("text")).json()["detail"]

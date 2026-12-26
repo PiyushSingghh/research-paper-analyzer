@@ -9,7 +9,7 @@ CONTEXT_TOKENS = 1000
 
 
 @lru_cache
-def load_embedder(name=EMBEDDER):
+def load_embedder(name):
     # Imported here because it is slow, and the tests do not need it.
     from sentence_transformers import SentenceTransformer
 
@@ -27,7 +27,7 @@ def count_tokens(texts):
     """Return the token count of each text."""
     if not texts:
         return []
-    tokenizer = load_embedder().tokenizer
+    tokenizer = load_embedder(EMBEDDER).tokenizer
     return [len(ids) for ids in tokenizer(texts, add_special_tokens=False, verbose=False)["input_ids"]]
 
 

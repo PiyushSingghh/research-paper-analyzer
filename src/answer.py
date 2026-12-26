@@ -4,6 +4,7 @@ import re
 from functools import lru_cache
 
 import groq
+import httpx
 
 from src.config import GROQ_MODEL
 
@@ -64,7 +65,7 @@ def stream_answer(question, chunks):
         raise AnswerError("Groq rejected the API key. Check GROQ_API_KEY.") from error
     except groq.RateLimitError as error:
         raise AnswerError("Groq's free limit was reached. It resets gradually, so try again in about 15 minutes.") from error
-    except groq.APITimeoutError as error:
+    except (groq.APITimeoutError, httpx.TimeoutException) as error:
         raise AnswerError("Groq took too long to reply. Try again.") from error
     except groq.APIError as error:
         raise AnswerError("Groq could not answer right now. Try again later.") from error

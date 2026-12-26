@@ -1,13 +1,10 @@
 """Turn a PDF into chunks that remember which page they came from."""
 import re
 
-import fitz
 
-
-def read_pdf(data):
-    """Return [{"page_num", "text"}] for the bytes of a PDF."""
-    with fitz.open(stream=data, filetype="pdf") as doc:
-        return [{"page_num": n, "text": page.get_text()} for n, page in enumerate(doc, start=1)]
+def read_pages(doc):
+    """Return [{"page_num", "text"}] for an open PyMuPDF document."""
+    return [{"page_num": n, "text": page.get_text()} for n, page in enumerate(doc, start=1)]
 
 
 def is_bad_chunk(text):

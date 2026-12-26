@@ -11,7 +11,7 @@ from pathlib import Path
 import fitz
 import numpy as np
 
-from src.ingest import chunk_pages, read_pdf
+from src.ingest import chunk_pages, read_pages
 from src.retrieve import embed, rank_chunks, take_context
 
 DATA = Path(__file__).resolve().parent.parent / "data"
@@ -19,6 +19,7 @@ CHUNKS = DATA / "index" / "chunks.json"
 EMBEDDINGS = DATA / "index" / "embeddings.npz"
 MAX_UPLOAD_MB = 20
 MAX_UPLOAD_PAGES = 200
+MAX_UPLOAD_CHUNKS = 2000  # the longest built-in paper has 269
 
 
 class UploadError(Exception):
@@ -41,7 +42,9 @@ def load_index():
 def index_pages(pages):
     chunks = chunk_pages(pages)
     if not chunks:
-        raise UploadError("No readable text was found. This may be a scanned PDF.")
+        raise UploadError("No usable text was found. The PDF may be scanned or have very little text per page.")
+    if len(chunks) > MAX_UPLOAD_CHUNKS:
+        raise UploadError("The PDF has too much text for this app.")
     return {"chunks": chunks, "embeddings": embed([chunk["text"] for chunk in chunks])}
 
 
@@ -50,11 +53,12 @@ def index_upload(data):
     if len(data) > MAX_UPLOAD_MB * 1024 * 1024:
         raise UploadError(f"The file is larger than {MAX_UPLOAD_MB} MB.")
     try:
-        pages = read_pdf(data)
+        with fitz.open(stream=data, filetype="pdf") as doc:
+            if len(doc) > MAX_UPLOAD_PAGES:
+                raise UploadError(f"The PDF has more than {MAX_UPLOAD_PAGES} pages.")
+            pages = read_pages(doc)
     except (fitz.FileDataError, ValueError, RuntimeError) as error:
         raise UploadError("This file could not be read as a PDF. It may be damaged or password-protected.") from error
-    if len(pages) > MAX_UPLOAD_PAGES:
-        raise UploadError(f"The PDF has more than {MAX_UPLOAD_PAGES} pages.")
     return index_pages(pages)
 
 

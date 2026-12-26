@@ -34,6 +34,7 @@ def error_response(status):
     (groq.RateLimitError("x", response=error_response(429), body=None), "limit"),
     (groq.AuthenticationError("x", response=error_response(401), body=None), "API key"),
     (groq.APITimeoutError(httpx.Request("POST", "https://example.test")), "too long"),
+    (httpx.ReadTimeout("stalled in the middle of the answer"), "too long"),
     (groq.InternalServerError("x", response=error_response(500), body=None), "right now"),
 ])
 def test_failures_become_clear_messages(monkeypatch, reply, message):

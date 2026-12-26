@@ -1,7 +1,6 @@
 import fitz
-import pytest
 
-from src.ingest import chunk_pages, read_pdf
+from src.ingest import chunk_pages, read_pages
 
 
 def test_chunks_overlap_and_remember_their_page():
@@ -16,9 +15,8 @@ def test_noise_is_dropped():
     assert chunk_pages([{"page_num": n, "text": text} for n, text in enumerate(pages, start=1)]) == []
 
 
-def test_read_pdf():
+def test_read_pages():
     doc = fitz.open()
     doc.new_page().insert_text((72, 72), "Hello paper")
-    assert read_pdf(doc.tobytes())[0]["text"].strip() == "Hello paper"
-    with pytest.raises(fitz.FileDataError):
-        read_pdf(b"not a pdf")
+    [page] = read_pages(doc)
+    assert (page["page_num"], page["text"].strip()) == (1, "Hello paper")
