@@ -6,7 +6,9 @@ Ask a question about a research paper and get a short answer with the page it ca
 
 **[Try the live demo](https://piyushsingghh-research-paper-analyzer-srcappinterface-2n1fyy.streamlit.app/)**
 
-This is a retrieval-augmented generation (RAG) project built without LangChain or a vector database, so every step is visible in the code. The search was improved by measuring it: on 28 unseen test questions, **the right passage reaches the language model for 71% of questions, up from 43%**.
+This is a retrieval-augmented generation (RAG) project built without LangChain or a vector database, so every step is visible in the code. The search was improved by measuring it: on 28 unseen test questions, **the right passage reaches the language model for 71% of questions, up from 43%**, and **82% of answers were judged correct, up from 46%**.
+
+![The app answering a question about an uploaded paper](Screenshots/new-interface.jpg)
 
 ## How it works
 
@@ -52,7 +54,19 @@ Each "+" row adds one change to "Whole paper". MRR is higher when the first corr
 
 ### Answers
 
-The final app's answers are still being scored on the test questions, so no answer score is published yet.
+A second, larger model (`gpt-oss-120b`) judged each answer against the reference answer. These are the test questions: 28 with an answer in the paper and 7 without.
+
+| | Original app | **Final app** |
+|---|---|---|
+| Correct answers | 13 of 28 (46%) | **23 of 28 (82%)** |
+| Said "not found" when the answer was in the paper | 11 of 28 | 3 of 28 |
+| Said "not found" when it was not in the paper | 7 of 7 | 7 of 7 |
+
+In the final app, 21 of the 26 pages named in the answers contain the recorded evidence.
+
+- **The judge has not been checked against human marks**, so treat these scores as estimates.
+- More answers were judged correct (23) than had their recorded evidence retrieved (20). The same fact can appear elsewhere in a paper, and the judge may sometimes be generous.
+- The final prompt did not improve accuracy. On the 12 development questions it got 11 right and the old prompt got 12. It was kept because it names the exact page: 12 pages were named instead of 1, and 10 of them contained the evidence.
 
 ### How it was measured
 
@@ -73,6 +87,7 @@ The first needs no API key. The original app's answers were scored with the code
 
 - Tables are the weakest area: evidence was found for 1 of 4 table questions. PDF text extraction loses table layout, and the noise filter drops chunks that begin with "Table" or are mostly numbers.
 - About 80% of chunks are longer than the 256 tokens MiniLM can read, so their endings do not count in the first search step.
+- An answer can be incomplete even when the right text was found. Asked for PyramidTNT's batch size, the app gave the object-detection values and missed the main one (1024), which was in the text it received. Check the cited pages.
 - Scanned PDFs are not supported, because they contain images instead of text. Slides with very little text per page are refused too.
 - Each question is about one paper.
 - Groq's free plan allowed 100 requests a day for this model when tested, so the demo can run out.
