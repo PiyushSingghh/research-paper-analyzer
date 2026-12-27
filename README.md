@@ -95,7 +95,7 @@ The first needs no API key. The original app's answers were scored with the code
 
 ## Run it
 
-Needs Python 3.11 or 3.12 and a free [Groq API key](https://console.groq.com/keys).
+Needs Python 3.12 to 3.14 (tested on 3.12 and 3.14) and a free [Groq API key](https://console.groq.com/keys).
 
 ```
 python -m venv .venv
