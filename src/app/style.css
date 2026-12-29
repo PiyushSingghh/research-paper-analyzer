@@ -28,8 +28,8 @@ h3 { font-family: "Schibsted Grotesk", sans-serif !important; letter-spacing: -0
 .st-key-cited [data-testid="stMarkdownContainer"] a:hover { text-decoration: underline; }
 @keyframes mark { from { background-size: 0 100%; color: #EAF6F3; } }
 
-/* On a phone the quick questions sit two by two instead of in a tall stack. */
-@media (max-width: 640px) {
+/* Where four quick questions do not fit in one row, they sit two by two. */
+@media (max-width: 1279px) {
   .st-key-quick [data-testid="stHorizontalBlock"] { gap: .6rem; }
   .st-key-quick [data-testid="stColumn"] { min-width: calc(50% - .3rem); flex: 1 1 calc(50% - .3rem); }
 }
