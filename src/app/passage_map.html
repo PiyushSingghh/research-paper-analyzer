@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400&family=Schibsted+Grotesk:wght@500;700&display=swap");
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #07303A; }
+  canvas { display: block; width: 100%; height: 100%; }
+  #tip { position: absolute; top: 0; left: 0; width: 250px; box-sizing: border-box; padding: 10px 13px; background: #EAF6F3; color: #07303A;
+         border-radius: 4px; font: 14px/1.45 "Literata", serif; pointer-events: none; opacity: 0; transition: opacity .15s; }
+  #tip b { display: block; font: 700 13px/1.5 "Schibsted Grotesk", sans-serif; }
+</style>
+<canvas id="map" role="img"></canvas>
+<div id="tip"><b></b><span></span></div>
+<script>
+const { state, intro, passages } = __DATA__;
+const canvas = document.getElementById("map"), ctx = canvas.getContext("2d");
+const tip = document.getElementById("tip");
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FOUND = "#FFE14D", TEXT = "#EAF6F3";
+const pages = [...new Set(passages.map(p => p.page))];
+const found = passages.filter(p => p.found);
+canvas.setAttribute("aria-label", `Map of ${passages.length} passages from ${pages.length} pages.` +
+  (found.length ? ` Used for the answer: pages ${[...new Set(found.map(p => p.page))].join(", ")}.` : ""));
+
+const clamp = v => Math.min(1, Math.max(0, v));
+const ease = t => 1 - Math.pow(1 - t, 4);
+const mix = (a, b, t) => a + (b - a) * t;
+
+// Colour shows where in the paper a passage is: blue at the start, pink at the end.
+passages.forEach((p, i) => {
+  const t = pages.indexOf(p.page) / Math.max(1, pages.length - 1);
+  p.colour = `rgb(${mix(84, 255, t)}, ${mix(203, 122, t)}, ${mix(245, 176, t)})`;
+  p.phase = i * 2.4;
+});
+
+let W, H;
+function resize() {
+  const ratio = devicePixelRatio || 1;
+  W = innerWidth; H = innerHeight;
+  canvas.width = W * ratio; canvas.height = H * ratio;
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  // Where each passage starts: a line of text on a small sheet, one sheet per page.
+  const columns = Math.max(1, Math.ceil(Math.sqrt(pages.length * W / H * 1.3)));
+  const rows = Math.ceil(pages.length / columns), cellW = (W - 40) / columns, cellH = (H - 40) / rows;
+  const onPage = {};
+  for (const p of passages) onPage[p.page] = (onPage[p.page] || 0) + 1;
+  const seen = {};
+  for (const p of passages) {
+    const cell = pages.indexOf(p.page), line = seen[p.page] = (seen[p.page] ?? -1) + 1;
+    p.sheetX = 20 + cellW * (cell % columns + .5);
+    p.sheetY = 20 + cellH * (Math.floor(cell / columns) + .15 + .7 * (line + .5) / onPage[p.page]);
+    p.sheetW = cellW * .6;
+    p.mapX = 34 + p.x * (W - 68);
+    p.mapY = 34 + p.y * (H - 68);
+  }
+  if (still) draw(1e6);
+}
+
+const pointer = { x: -999, y: -999 };
+for (const type of ["pointermove", "pointerdown"])
+  addEventListener(type, e => { pointer.x = e.clientX; pointer.y = e.clientY; if (still) draw(1e6); });
+document.addEventListener("pointerleave", () => { pointer.x = pointer.y = -999; if (still) draw(1e6); });
+
+function draw(ms) {
+  const s = ms / 1000, size = Math.min(8, Math.max(2.8, 50 / Math.sqrt(passages.length)));
+  ctx.clearRect(0, 0, W, H);
+
+  // The wave: repeats while searching, passes once when the passages are found.
+  const reach = Math.hypot(W, H) / 2, wave = state === "searching" ? (s * .75 % 1) * reach * 1.15
+    : state === "found" && !still ? s * reach * 1.3 : Infinity;
+
+  let hovered = null, best = 26;
+  for (const p of passages) {
+    const t = intro && !still ? ease(clamp((s - .7 - p.x * .7) / 1.3)) : 1;
+    p.t = t;
+    const drift = still ? 0 : 3.5 * t;
+    p.px = mix(p.sheetX, p.mapX + Math.sin(s * .6 + p.phase) * drift, t);
+    p.py = mix(p.sheetY, p.mapY + Math.cos(s * .5 + p.phase * 1.7) * drift, t);
+    const d = Math.hypot(p.px - pointer.x, p.py - pointer.y);
+    if (t === 1 && d < best) { best = d; hovered = p; }
+    p.pull = t === 1 ? clamp(1 - d / 110) : 0;
+    p.fromCentre = Math.hypot(p.px - W / 2, p.py - H / 2);
+    p.glow = wave === Infinity ? 0 : clamp(1 - Math.abs(p.fromCentre - wave) / 60);
+    p.lit = p.found ? ease(clamp((wave - p.fromCentre) / 160)) : 0;
+  }
+
+  // Each passage is joined to the two closest to it in meaning.
+  ctx.lineWidth = 1;
+  for (const p of passages) for (const near of p.near) {
+    const q = passages[near];
+    ctx.globalAlpha = Math.min(p.t, q.t) ** 6 * (state === "found" ? .14 : passages.length > 100 ? .18 : .26) + Math.max(p.pull, q.pull) * .4 + p.glow * .3;
+    ctx.strokeStyle = p.colour;
+    ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(q.px, q.py); ctx.stroke();
+  }
+
+  for (const p of passages) {
+    if (p.lit) continue;
+    const r = size * (1 + p.pull * .8 + p.glow * .9);
+    const w = mix(p.sheetW, r * 2, p.t), h = mix(3, r * 2, p.t);
+    ctx.globalAlpha = Math.max(state === "found" ? mix(.85, .4, clamp((wave - p.fromCentre) / 160)) : .9, p.glow, p.pull);
+    ctx.fillStyle = p.colour;
+    ctx.beginPath(); ctx.roundRect(p.px - w / 2, p.py - h / 2, w, h, h / 2); ctx.fill();
+  }
+
+  const labels = [];
+  ctx.font = '700 14px "Schibsted Grotesk", sans-serif';
+  ctx.textBaseline = "middle";
+  for (const p of passages) {
+    if (!p.lit) continue;
+    const pulse = still ? 0 : (s * .55 + p.phase) % 1;
+    ctx.strokeStyle = ctx.fillStyle = FOUND;
+    ctx.globalAlpha = p.lit * (1 - pulse) * .7; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(p.px, p.py, 9 + pulse * 24, 0, 7); ctx.stroke();
+    ctx.globalAlpha = p.lit;
+    ctx.beginPath(); ctx.arc(p.px, p.py, 4 + 5 * p.lit, 0, 7); ctx.fill();
+    // Put the label on the first side where it is inside the map and clear of the other labels.
+    const text = `Page ${p.page}`, w = ctx.measureText(text).width + 14;
+    const spots = [[15, -12], [-15 - w, -12], [-w / 2, -39], [-w / 2, 15], [15, 16], [-15 - w, 16], [15, -40], [-15 - w, -40]]
+      .map(([x, y]) => ({ x: p.mapX + x, y: p.mapY + y, w }));
+    const spot = spots.find(a => a.x > 4 && a.x + w < W - 4 && a.y > 4 && a.y < H - 28
+      && !labels.some(b => a.x < b.x + b.w + 4 && b.x < a.x + w + 4 && Math.abs(a.y - b.y) < 28)
+      && !found.some(q => q !== p && q.mapX > a.x - 9 && q.mapX < a.x + w + 9 && q.mapY > a.y - 9 && q.mapY < a.y + 33)) || spots[0];
+    labels.push(spot);
+    const x = spot.x + p.px - p.mapX, y = spot.y + p.py - p.mapY;
+    ctx.fillRect(x, y, w * p.lit, 24);
+    ctx.globalAlpha = p.lit ** 4; ctx.fillStyle = "#07303A";
+    ctx.fillText(text, x + 7, y + 12.5);
+  }
+
+  tip.style.opacity = hovered ? 1 : 0;
+  if (hovered) {
+    ctx.globalAlpha = 1; ctx.strokeStyle = TEXT; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(hovered.px, hovered.py, size * 1.8 + 5, 0, 7); ctx.stroke();
+    tip.firstChild.textContent = `Page ${hovered.page}`;
+    tip.lastChild.textContent = hovered.start + "…";
+    const x = hovered.px + 280 > W ? hovered.px - 268 : hovered.px + 18;
+    tip.style.transform = `translate(${Math.max(4, Math.min(x, W - 254))}px, ${Math.max(4, Math.min(hovered.py + 14, H - tip.offsetHeight - 4))}px)`;
+  }
+}
+
+addEventListener("resize", resize);
+resize();
+if (!still) {
+  let first;
+  requestAnimationFrame(function frame(now) { first ??= now; draw(now - first); requestAnimationFrame(frame); });
+}
+</script>
+</html>

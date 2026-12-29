@@ -1,2 +1,14 @@
 [server]
 maxUploadSize = 20
+
+[theme]
+base = "dark"
+primaryColor = "#FFE14D"
+backgroundColor = "#07303A"
+secondaryBackgroundColor = "#0D414D"
+textColor = "#EAF6F3"
+linkColor = "#FFE14D"
+borderColor = "#2A6570"
+showWidgetBorder = true
+baseRadius = "10px"
+buttonRadius = "full"

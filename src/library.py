@@ -72,6 +72,17 @@ def find_context(paper, question):
     return take_context(rank_chunks(question, paper["chunks"], paper["embeddings"]))
 
 
+def find_overview(paper, question):
+    """Like find_context, but starting with the abstract and introduction.
+
+    Broad questions ("What method does the paper propose?") resemble no single passage, so search alone
+    often misses the page that answers them.
+    """
+    opening = paper["chunks"][:2]
+    ranked = rank_chunks(question, paper["chunks"], paper["embeddings"])
+    return take_context(opening + [chunk for chunk in ranked if chunk not in opening])
+
+
 def build():
     papers = {}
     for path in sorted((DATA / "processed" / "extracted_text").glob("*.json")):

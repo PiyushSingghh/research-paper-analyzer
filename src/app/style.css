@@ -1,0 +1,39 @@
+/* Colours, borders and corner sizes are in .streamlit/config.toml. This file adds type and motion. */
+@import url("https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap");
+
+.stApp, .stApp :is(button, textarea, input, label), .stApp [data-testid="stMarkdownContainer"], .stApp [data-baseweb="select"] { font-family: "Schibsted Grotesk", sans-serif; }
+.stMainBlockContainer { max-width: 1320px; padding-top: 3.5rem; }
+h1 { font-family: "Schibsted Grotesk", sans-serif !important; font-weight: 800 !important; letter-spacing: -0.035em !important; font-size: clamp(2.3rem, 4.6vw, 4rem) !important; line-height: 1 !important; }
+h3 { font-family: "Schibsted Grotesk", sans-serif !important; letter-spacing: -0.015em !important; }
+
+[data-testid="stCaptionContainer"] { color: #A9CBCB !important; opacity: 1 !important; }
+
+/* Buttons answer the pointer: they lift, then press down. */
+.stButton button { transition: transform .18s cubic-bezier(.2, 1.6, .4, 1), background-color .18s, box-shadow .18s; }
+.stButton button:hover:enabled { transform: translateY(-2px); }
+.stButton button:active:enabled { transform: translateY(1px) scale(.97); }
+.stButton button[kind="secondary"]:hover:enabled { background: #EAF6F3; color: #07303A; border-color: #EAF6F3; }
+.stButton button[kind="primary"] { color: #07303A; padding: .7rem 1.8rem; }
+.stButton button[kind="primary"] p { font-weight: 700; font-size: 1.05rem; }
+.stButton button[kind="primary"]:hover:enabled { background: #FFE14D; color: #07303A; box-shadow: 0 6px 28px rgba(255, 225, 77, .38); }
+.stButton button[kind="primary"]:disabled { color: #9DBFC2; }
+.stApp button:focus-visible { outline: 3px solid #EAF6F3; outline-offset: 3px; }
+
+/* The answer and the paper's own words use a book typeface. */
+.st-key-answer [data-testid="stMarkdownContainer"] :is(p, li) { font-family: "Literata", serif; font-size: 1.12rem; line-height: 1.65; max-width: 68ch; }
+.st-key-passages [data-testid="stText"], .st-key-passages [data-testid="stText"] * { font-family: "Literata", serif; white-space: pre-line; line-height: 1.6; }
+
+/* Cited pages are marked the way you would mark paper: with a highlighter. */
+.st-key-cited [data-testid="stMarkdownContainer"] a { color: #07303A; text-decoration: none; font-weight: 600; padding: .15em .5em; background: linear-gradient(#FFE14D, #FFE14D) no-repeat left / 100% 100%; animation: mark .7s .15s ease-out backwards; }
+.st-key-cited [data-testid="stMarkdownContainer"] a:hover { text-decoration: underline; }
+@keyframes mark { from { background-size: 0 100%; color: #EAF6F3; } }
+
+/* On a phone the quick questions sit two by two instead of in a tall stack. */
+@media (max-width: 640px) {
+  .st-key-quick [data-testid="stHorizontalBlock"] { gap: .6rem; }
+  .st-key-quick [data-testid="stColumn"] { min-width: calc(50% - .3rem); flex: 1 1 calc(50% - .3rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stApp *, .stApp *::before, .stApp *::after { animation: none !important; transition: none !important; }
+}

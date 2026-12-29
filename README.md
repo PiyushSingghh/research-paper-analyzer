@@ -8,7 +8,9 @@ Ask a question about a research paper and get a short answer with the page it ca
 
 This is a retrieval-augmented generation (RAG) project built without LangChain or a vector database, so every step is visible in the code. The search was improved by measuring it: on 28 unseen test questions, **the right passage reaches the language model for 71% of questions, up from 43%**, and **82% of answers were judged correct, up from 46%**.
 
-![The app answering a question about an uploaded paper](Screenshots/new-interface.jpg)
+![The app answering a question, with the passages it used lit up on a map of the paper](Screenshots/new-interface.jpg)
+
+The map shows the search at work. Each dot is one passage, placed by its embedding (reduced to two dimensions with PCA) and joined to the two passages closest in meaning. The passages sent to the language model light up.
 
 ## How it works
 
@@ -29,7 +31,7 @@ flowchart LR
 3. **Rerank:** a slower, more accurate model reads the question together with each of those 20 chunks and puts them in order.
 4. **Answer:** the best chunks go to the language model, which must answer only from them, name the page, or say it could not find the answer.
 
-The Streamlit app and the FastAPI service use the same code.
+The Streamlit app and the FastAPI service use the same code. The app's four quick-question buttons also always include the paper's first two chunks, because broad questions such as "What method does the paper propose?" rarely lead the search to the abstract. The scores below are for typed questions, which do not use this.
 
 ## Evaluation
 
@@ -130,7 +132,7 @@ src/
   answer.py      prompt, language model and error messages
   library.py     built-in papers and uploads
   api.py         FastAPI service
-  app/           Streamlit interface
+  app/           Streamlit interface and the map of passages
   evaluate/      questions, scoring and the search ideas that were not used
   parser/, scraper/   scripts that collected the 50 papers
 eval/            questions and results
